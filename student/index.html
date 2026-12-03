@@ -89,7 +89,7 @@
       border: 2px solid #cbd9ee;
       background: #f8fbff;
       padding: 0 16px;
-      font: 700 20px/1 'Sarabun', sans-serif;
+      font: 700 19px/1 'Sarabun', sans-serif;
       text-align: center;
       letter-spacing: 1px;
       color: #0f274a;
@@ -232,9 +232,9 @@
       <h1>บัตรนักเรียนดิจิทัล</h1>
       <p>โรงเรียนคลองพนสฤษดิ์พิทยา</p>
       <label class="lbl" for="sidInp">รหัสประจำตัวนักเรียน</label>
-      <input id="sidInp" class="inp" inputmode="numeric" maxlength="12" placeholder="เช่น 8628" autocomplete="off">
+      <input id="sidInp" class="inp" inputmode="numeric" maxlength="12" placeholder="กรอกรหัสประจำตัว" autocomplete="off">
       <label class="lbl" for="pinInp">เลขประจำตัวประชาชน 4 ตัวสุดท้าย</label>
-      <input id="pinInp" class="inp" type="password" inputmode="numeric" maxlength="4" placeholder="เช่น 1234" autocomplete="off">
+      <input id="pinInp" class="inp" type="password" inputmode="numeric" maxlength="4" placeholder="กรอกตัวเลข 4 หลัก" autocomplete="off">
       <div id="errTxt" class="err"></div>
       <button type="button" class="btn" id="goBtn">เปิดบัตรนักเรียนดิจิทัล →</button>
       <div class="hint">กรอกเฉพาะครั้งแรก ระบบจะจำข้อมูลไว้ในเครื่องนี้<br>เพื่อเปิดดูบัตรและคะแนนพฤติกรรมได้ทันทีในครั้งถัดไป</div>
@@ -330,6 +330,7 @@
       } else if (d.type === 'kpsp_card_logout') {
         doLogout(true, '');
       } else if (d.type === 'kpsp_card_retry') {
+        if (!loginView.hidden) return;
         doLogout(false, d.error || 'กรุณาตรวจสอบรหัสนักเรียนและเลขประจำตัวประชาชน 4 ตัวสุดท้ายอีกครั้ง');
       }
     });
