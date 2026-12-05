@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>บัตรนักเรียนดิจิทัล · ร.ร.คลองพนสฤษดิ์พิทยา</title>
 
+  <!-- เชื่อมต่อเซิร์ฟเวอร์ล่วงหน้าเพื่อเปิดบัตรได้ไวขึ้น -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="https://script.google.com">
+  <link rel="dns-prefetch" href="https://script.googleusercontent.com">
+
   <!-- ตั้งค่า PWA สำหรับนักเรียน (Android & iPhone) -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0b2e78">
@@ -13,6 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="บัตรนักเรียน">
   <link rel="apple-touch-icon" href="./icon-student-512.png">
   <link rel="icon" type="image/png" href="./icon-student-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -201,7 +208,7 @@
       background: linear-gradient(160deg, #0b2e78 0%, #1558c0 60%, #0a2a6e 100%);
       color: #fff;
       text-align: center;
-      transition: opacity .3s ease;
+      transition: opacity .25s ease;
     }
     #splash.hide { opacity: 0; pointer-events: none; }
     .spin {
@@ -324,6 +331,7 @@
       const d = e && e.data;
       if (!d || typeof d !== 'object') return;
       if (d.type === 'kpsp_card_ok') {
+        splash.classList.add('hide');
         const okSid = String(d.sid || pendingSid || '').replace(/\D/g, '').trim();
         const okPin = String(d.pin || pendingPin || '').replace(/\D/g, '').trim();
         if (okSid && okPin.length === 4) {
